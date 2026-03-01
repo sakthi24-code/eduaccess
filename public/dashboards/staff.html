@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EduAccess | Staff Dashboard</title>
+    <link rel="stylesheet" href="staff.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="logo">🌸 EduAccess</div>
+    <ul>
+        <li class="active" onclick="showSection('dashboard')">📊 Dashboard</li>
+        <li onclick="showSection('students')">👨‍🎓 Students</li>
+        <li onclick="showSection('quizzes')">📝 Quizzes</li>
+        <li onclick="showSection('attendance')">✅ Attendance</li>
+        <li onclick="logout()">🚪 Logout</li>
+    </ul>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+    <!-- Dashboard Section -->
+    <div id="dashboard" class="section active">
+        <div class="header">
+            <h1>Welcome, Staff! 👋</h1>
+            <p>Here's what's happening today.</p>
+        </div>
+
+        <div class="cards">
+            <div class="card blue">
+                <div class="card-icon">👨‍🎓</div>
+                <h3>Total Students</h3>
+                <p id="total-students">...</p>
+            </div>
+            <div class="card green">
+                <div class="card-icon">✅</div>
+                <h3>Present Today</h3>
+                <p id="present-today">...</p>
+            </div>
+            <div class="card orange">
+                <div class="card-icon">📝</div>
+                <h3>Pending Quizzes</h3>
+                <p id="pending-quizzes">5</p>
+            </div>
+            <div class="card purple">
+                <div class="card-icon">🏫</div>
+                <h3>Classes</h3>
+                <p>Pre-KG to 2nd</p>
+            </div>
+        </div>
+
+        <div class="quiz-section">
+            <h2>📚 Start a Class Quiz</h2>
+            <div class="quiz-links">
+                <a href="../quizzes/prekg.html" class="quiz-card">🌸 Pre-KG</a>
+                <a href="../quizzes/lkg.html" class="quiz-card">🌼 LKG</a>
+                <a href="../quizzes/ukg.html" class="quiz-card">🌻 UKG</a>
+                <a href="../quizzes/1st.html" class="quiz-card">⭐ 1st Std</a>
+                <a href="../quizzes/2nd.html" class="quiz-card">🚀 2nd Std</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Students Section -->
+    <div id="students" class="section hidden">
+        <div class="header">
+            <h1>👨‍🎓 Students</h1>
+            <p>View all enrolled students.</p>
+        </div>
+        <div class="filter-bar">
+            <select id="classFilter" onchange="filterStudents()">
+                <option value="all">All Classes</option>
+                <option value="prekg">Pre-KG</option>
+                <option value="lkg">LKG</option>
+                <option value="ukg">UKG</option>
+                <option value="grade1">1st Standard</option>
+                <option value="grade2">2nd Standard</option>
+            </select>
+        </div>
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Class</th>
+                    <th>Age</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="student-list">
+                <tr><td colspan="4">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Quizzes Section -->
+    <div id="quizzes" class="section hidden">
+        <div class="header">
+            <h1>📝 Quizzes</h1>
+            <p>Launch quizzes for each class.</p>
+        </div>
+        <div class="quiz-links">
+            <a href="../quizzes/prekg.html" class="quiz-card">🌸 Pre-KG Quiz</a>
+            <a href="../quizzes/lkg.html" class="quiz-card">🌼 LKG Quiz</a>
+            <a href="../quizzes/ukg.html" class="quiz-card">🌻 UKG Quiz</a>
+            <a href="../quizzes/1st.html" class="quiz-card">⭐ 1st Std Quiz</a>
+            <a href="../quizzes/2nd.html" class="quiz-card">🚀 2nd Std Quiz</a>
+        </div>
+    </div>
+
+    <!-- Attendance Section -->
+    <div id="attendance" class="section hidden">
+        <div class="header">
+            <h1>✅ Attendance</h1>
+            <p>Mark today's attendance.</p>
+        </div>
+        <div class="attendance-box">
+            <select id="attendanceClass" onchange="loadAttendance()">
+                <option value="">Select Class</option>
+                <option value="prekg">Pre-KG</option>
+                <option value="lkg">LKG</option>
+                <option value="ukg">UKG</option>
+                <option value="grade1">1st Standard</option>
+                <option value="grade2">2nd Standard</option>
+            </select>
+            <div id="attendance-list" class="attendance-list">
+                <p>Select a class to mark attendance.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="staff.js"></script>
+</body>
+</html>

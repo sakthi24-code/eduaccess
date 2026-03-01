@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Pre-KG Quiz</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+<a href="../dashboards/staff.html" class="back-btn">← Back to Dashboard</a>
+<h1>🌸 Pre-KG Quiz</h1>
+<div class="top-bar">
+    <span id="progress">Question 1 of 8</span>
+    <span id="score-display">⭐ Score: 0</span>
+</div>
+<div class="quiz-box">
+    <p id="question"></p>
+    <div id="feedback"></div>
+    <div id="options"></div>
+</div>
+<div id="result-box" class="hidden">
+    <span id="result-emoji"></span>
+    <div id="result-text"></div>
+    <div id="result-score"></div>
+    <button class="restart-btn" onclick="restartQuiz()">🔄 Try Again</button>
+    <a href="../dashboards/staff.html"><button class="restart-btn">🏠 Dashboard</button></a>
+</div>
+<script>
+const questions = [
+    { q: "A for?",              options: ["Apple",  "Ball"],  answer: "Apple"  },
+    { q: "1 + 1 =",             options: ["2",      "3"],     answer: "2"      },
+    { q: "Color of banana?",    options: ["Yellow", "Blue"],  answer: "Yellow" },
+    { q: "B for?",              options: ["Cat",    "Ball"],  answer: "Ball"   },
+    { q: "Which is an animal?", options: ["Dog",    "Car"],   answer: "Dog"    },
+    { q: "Sun is?",             options: ["Hot",    "Cold"],  answer: "Hot"    },
+    { q: "Which is a fruit?",   options: ["Mango",  "Table"], answer: "Mango"  },
+    { q: "2 + 0 =",             options: ["2",      "1"],     answer: "2"      }
+];
+</script>
+<script src="quiz.js"></script>
+</body>
+</html>

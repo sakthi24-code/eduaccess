@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>2nd Standard Quiz</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+<a href="../dashboards/staff.html" class="back-btn">← Back to Dashboard</a>
+<h1>🚀 2nd Standard Quiz</h1>
+<div class="top-bar">
+    <span id="progress">Question 1 of 8</span>
+    <span id="score-display">⭐ Score: 0</span>
+</div>
+<div class="quiz-box">
+    <p id="question"></p>
+    <div id="feedback"></div>
+    <div id="options"></div>
+</div>
+<div id="result-box" class="hidden">
+    <span id="result-emoji"></span>
+    <div id="result-text"></div>
+    <div id="result-score"></div>
+    <button class="restart-btn" onclick="restartQuiz()">🔄 Try Again</button>
+    <a href="../dashboards/staff.html"><button class="restart-btn">🏠 Dashboard</button></a>
+</div>
+<script>
+const questions = [
+    { q: "25 + 17 =",             options: ["42",   "40"],    answer: "42"   },
+    { q: "50 - 25 =",             options: ["25",   "20"],    answer: "25"   },
+    { q: "Which is a verb?",      options: ["Jump", "Book"],  answer: "Jump" },
+    { q: "Hours in a day?",       options: ["24",   "12"],    answer: "24"   },
+    { q: "Which is a continent?", options: ["Asia", "River"], answer: "Asia" },
+    { q: "12 × 2 =",              options: ["24",   "22"],    answer: "24"   },
+    { q: "Opposite of Small?",    options: ["Big",  "Short"], answer: "Big"  },
+    { q: "Water freezes at?",     options: ["0°C",  "10°C"],  answer: "0°C"  }
+];
+</script>
+<script src="quiz.js"></script>
+</body>
+</html>

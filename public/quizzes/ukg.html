@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>UKG Quiz</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+<a href="../dashboards/staff.html" class="back-btn">← Back to Dashboard</a>
+<h1>🌻 UKG Quiz</h1>
+<div class="top-bar">
+    <span id="progress">Question 1 of 8</span>
+    <span id="score-display">⭐ Score: 0</span>
+</div>
+<div class="quiz-box">
+    <p id="question"></p>
+    <div id="feedback"></div>
+    <div id="options"></div>
+</div>
+<div id="result-box" class="hidden">
+    <span id="result-emoji"></span>
+    <div id="result-text"></div>
+    <div id="result-score"></div>
+    <button class="restart-btn" onclick="restartQuiz()">🔄 Try Again</button>
+    <a href="../dashboards/staff.html"><button class="restart-btn">🏠 Dashboard</button></a>
+</div>
+<script>
+const questions = [
+    { q: "10 + 5 =",                  options: ["15",       "14"],     answer: "15"       },
+    { q: "Which is a vegetable?",     options: ["Carrot",   "Mango"],  answer: "Carrot"   },
+    { q: "Months in a year?",         options: ["12",       "10"],     answer: "12"       },
+    { q: "E for?",                    options: ["Elephant", "Tiger"],  answer: "Elephant" },
+    { q: "8 - 3 =",                   options: ["5",        "6"],      answer: "5"        },
+    { q: "Which is a shape?",         options: ["Circle",   "Banana"], answer: "Circle"   },
+    { q: "5 + 4 =",                   options: ["9",        "8"],      answer: "9"        },
+    { q: "Which lives in water?",     options: ["Fish",     "Cat"],    answer: "Fish"     }
+];
+</script>
+<script src="quiz.js"></script>
+</body>
+</html>

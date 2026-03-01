@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>LKG Quiz</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+<a href="../dashboards/staff.html" class="back-btn">← Back to Dashboard</a>
+<h1>🌼 LKG Quiz</h1>
+<div class="top-bar">
+    <span id="progress">Question 1 of 8</span>
+    <span id="score-display">⭐ Score: 0</span>
+</div>
+<div class="quiz-box">
+    <p id="question"></p>
+    <div id="feedback"></div>
+    <div id="options"></div>
+</div>
+<div id="result-box" class="hidden">
+    <span id="result-emoji"></span>
+    <div id="result-text"></div>
+    <div id="result-score"></div>
+    <button class="restart-btn" onclick="restartQuiz()">🔄 Try Again</button>
+    <a href="../dashboards/staff.html"><button class="restart-btn">🏠 Dashboard</button></a>
+</div>
+<script>
+const questions = [
+    { q: "5 + 2 =",                  options: ["7",     "6"],      answer: "7"     },
+    { q: "C for?",                   options: ["Cat",   "Dog"],    answer: "Cat"   },
+    { q: "How many days in a week?", options: ["7",     "5"],      answer: "7"     },
+    { q: "Which is a red fruit?",    options: ["Apple", "Banana"], answer: "Apple" },
+    { q: "3 + 3 =",                  options: ["6",     "5"],      answer: "6"     },
+    { q: "Which can fly?",           options: ["Bird",  "Cow"],    answer: "Bird"  },
+    { q: "D for?",                   options: ["Dog",   "Fish"],   answer: "Dog"   },
+    { q: "10 - 5 =",                 options: ["5",     "4"],      answer: "5"     }
+];
+</script>
+<script src="quiz.js"></script>
+</body>
+</html>

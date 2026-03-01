@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>1st Standard Quiz</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+<a href="../dashboards/staff.html" class="back-btn">← Back to Dashboard</a>
+<h1>⭐ 1st Standard Quiz</h1>
+<div class="top-bar">
+    <span id="progress">Question 1 of 8</span>
+    <span id="score-display">⭐ Score: 0</span>
+</div>
+<div class="quiz-box">
+    <p id="question"></p>
+    <div id="feedback"></div>
+    <div id="options"></div>
+</div>
+<div id="result-box" class="hidden">
+    <span id="result-emoji"></span>
+    <div id="result-text"></div>
+    <div id="result-score"></div>
+    <button class="restart-btn" onclick="restartQuiz()">🔄 Try Again</button>
+    <a href="../dashboards/staff.html"><button class="restart-btn">🏠 Dashboard</button></a>
+</div>
+<script>
+const questions = [
+    { q: "15 + 5 =",           options: ["20",     "18"],   answer: "20"    },
+    { q: "20 - 7 =",           options: ["13",     "12"],   answer: "13"    },
+    { q: "Which is a noun?",   options: ["Dog",    "Run"],  answer: "Dog"   },
+    { q: "Days in a week?",    options: ["7",      "8"],    answer: "7"     },
+    { q: "Which is a planet?", options: ["Earth",  "Tree"], answer: "Earth" },
+    { q: "9 + 6 =",            options: ["15",     "14"],   answer: "15"    },
+    { q: "Opposite of Hot?",   options: ["Cold",   "Big"],  answer: "Cold"  },
+    { q: "Which is a bird?",   options: ["Parrot", "Lion"], answer: "Parrot"}
+];
+</script>
+<script src="quiz.js"></script>
+</body>
+</html>
