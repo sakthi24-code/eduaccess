@@ -4,135 +4,703 @@
     <meta charset="UTF-8">
     <title>EduAccess | Staff Dashboard</title>
     <link rel="stylesheet" href="staff.css">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
+<!-- Ticker Bar -->
+<div class="ticker-wrap">
+    <div class="ticker-inner" id="ticker"></div>
+</div>
+
 <!-- Sidebar -->
 <div class="sidebar">
-    <div class="logo">🌸 EduAccess</div>
+    <div class="logo">
+        <div class="logo-icon">🌸</div>
+        <div>
+            <div class="logo-text">EduAccess</div>
+            <div class="logo-sub">School Portal</div>
+        </div>
+    </div>
     <ul>
-        <li class="active" onclick="showSection('dashboard')">📊 Dashboard</li>
-        <li onclick="showSection('students')">👨‍🎓 Students</li>
-        <li onclick="showSection('quizzes')">📝 Quizzes</li>
-        <li onclick="showSection('attendance')">✅ Attendance</li>
-        <li onclick="logout()">🚪 Logout</li>
+        <li class="active" onclick="showSection('dashboard')">
+            <span>📊</span> Dashboard
+            <div class="pulse-dot"></div>
+        </li>
+        <li onclick="showSection('students')">
+            <span>👨‍🎓</span> Students
+        </li>
+        <li onclick="showSection('admission')">
+            <span>📋</span> Admission
+        </li>
+        <li onclick="showSection('quizzes')">
+            <span>📝</span> Quizzes
+        </li>
+        <li onclick="logout()">
+            <span>🚪</span> Logout
+        </li>
     </ul>
+    <div class="sidebar-footer">
+        <div>
+            <div class="footer-label">Enrolled</div>
+            <div class="footer-count" id="sidebar-count">
+                0 students
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- Main Content -->
 <div class="main-content">
 
-    <!-- Dashboard Section -->
-    <div id="dashboard" class="section active">
+    <!-- ── DASHBOARD ── -->
+    <div id="dashboard" class="section">
         <div class="header">
-            <h1>Welcome, Staff! 👋</h1>
-            <p>Here's what's happening today.</p>
+            <div>
+                <h1>Welcome, Staff! 👋</h1>
+                <p>Here's your school overview for today.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn-purple"
+                    onclick="showSection('admission')">
+                    📋 New Admission
+                </button>
+                <button class="btn-pink"
+                    onclick="openAddModal()">
+                    ➕ Add Student
+                </button>
+            </div>
         </div>
 
+        <!-- Search -->
+        <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="global-search"
+                class="search-input"
+                placeholder="Search students by name, ID or class…"
+                oninput="globalSearch(this.value)">
+            <button class="search-clear" id="search-clear"
+                onclick="clearSearch()"
+                style="display:none">✕</button>
+        </div>
+
+        <!-- Stat Cards -->
         <div class="cards">
-            <div class="card blue">
-                <div class="card-icon">👨‍🎓</div>
-                <h3>Total Students</h3>
-                <p id="total-students">...</p>
+            <div class="card card-purple">
+                <div class="card-top">
+                    <div>
+                        <div class="card-label">Total Students</div>
+                        <div class="card-value"
+                            id="total-students">0</div>
+                    </div>
+                    <div class="card-emoji">👨‍🎓</div>
+                </div>
+                <div class="card-sub">
+                    Enrolled across 5 classes
+                </div>
             </div>
-            <div class="card green">
-                <div class="card-icon">✅</div>
-                <h3>Present Today</h3>
-                <p id="present-today">...</p>
+            <div class="card card-orange">
+                <div class="card-top">
+                    <div>
+                        <div class="card-label">
+                            Pending Quizzes
+                        </div>
+                        <div class="card-value"
+                            id="pending-quizzes">5</div>
+                    </div>
+                    <div class="card-emoji">📝</div>
+                </div>
+                <div class="card-sub">5 quizzes completed</div>
             </div>
-            <div class="card orange">
-                <div class="card-icon">📝</div>
-                <h3>Pending Quizzes</h3>
-                <p id="pending-quizzes">5</p>
-            </div>
-            <div class="card purple">
-                <div class="card-icon">🏫</div>
-                <h3>Classes</h3>
-                <p>Pre-KG to 2nd</p>
+            <div class="card card-pink">
+                <div class="card-top">
+                    <div>
+                        <div class="card-label">Active Classes</div>
+                        <div class="card-value">5</div>
+                    </div>
+                    <div class="card-emoji">🏫</div>
+                </div>
+                <div class="card-sub">
+                    Pre-KG through 2nd Standard
+                </div>
             </div>
         </div>
 
-        <div class="quiz-section">
-            <h2>📚 Start a Class Quiz</h2>
-            <div class="quiz-links">
-                <a href="../quizzes/prekg.html" class="quiz-card">🌸 Pre-KG</a>
-                <a href="../quizzes/lkg.html" class="quiz-card">🌼 LKG</a>
-                <a href="../quizzes/ukg.html" class="quiz-card">🌻 UKG</a>
-                <a href="../quizzes/1st.html" class="quiz-card">⭐ 1st Std</a>
-                <a href="../quizzes/2nd.html" class="quiz-card">🚀 2nd Std</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Students Section -->
-    <div id="students" class="section hidden">
-        <div class="header">
-            <h1>👨‍🎓 Students</h1>
-            <p>View all enrolled students.</p>
-        </div>
-        <div class="filter-bar">
-            <select id="classFilter" onchange="filterStudents()">
-                <option value="all">All Classes</option>
-                <option value="prekg">Pre-KG</option>
-                <option value="lkg">LKG</option>
-                <option value="ukg">UKG</option>
-                <option value="grade1">1st Standard</option>
-                <option value="grade2">2nd Standard</option>
-            </select>
-        </div>
-        <table class="student-table">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Class</th>
-                    <th>Age</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody id="student-list">
-                <tr><td colspan="4">Loading...</td></tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- Quizzes Section -->
-    <div id="quizzes" class="section hidden">
-        <div class="header">
-            <h1>📝 Quizzes</h1>
-            <p>Launch quizzes for each class.</p>
+        <!-- Class Cards -->
+        <div class="section-title">
+            🏫 Classes — Click to View Students
         </div>
         <div class="quiz-links">
-            <a href="../quizzes/prekg.html" class="quiz-card">🌸 Pre-KG Quiz</a>
-            <a href="../quizzes/lkg.html" class="quiz-card">🌼 LKG Quiz</a>
-            <a href="../quizzes/ukg.html" class="quiz-card">🌻 UKG Quiz</a>
-            <a href="../quizzes/1st.html" class="quiz-card">⭐ 1st Std Quiz</a>
-            <a href="../quizzes/2nd.html" class="quiz-card">🚀 2nd Std Quiz</a>
+            <div class="quiz-card quiz-pink"
+                onclick="filterByClass('prekg')"
+                style="cursor:pointer">
+                <div class="qc-emoji float">🌸</div>
+                <div class="qc-name">Pre-KG</div>
+                <div class="qc-sub" id="qc-prekg">
+                    0 students
+                </div>
+                <div class="qc-btn">👁 View</div>
+            </div>
+            <div class="quiz-card quiz-green"
+                onclick="filterByClass('lkg')"
+                style="cursor:pointer">
+                <div class="qc-emoji float">🌱</div>
+                <div class="qc-name">LKG</div>
+                <div class="qc-sub" id="qc-lkg">
+                    0 students
+                </div>
+                <div class="qc-btn">👁 View</div>
+            </div>
+            <div class="quiz-card quiz-yellow"
+                onclick="filterByClass('ukg')"
+                style="cursor:pointer">
+                <div class="qc-emoji float">🌻</div>
+                <div class="qc-name">UKG</div>
+                <div class="qc-sub" id="qc-ukg">
+                    0 students
+                </div>
+                <div class="qc-btn">👁 View</div>
+            </div>
+            <div class="quiz-card quiz-blue"
+                onclick="filterByClass('grade1')"
+                style="cursor:pointer">
+                <div class="qc-emoji float">⭐</div>
+                <div class="qc-name">1st Standard</div>
+                <div class="qc-sub" id="qc-grade1">
+                    0 students
+                </div>
+                <div class="qc-btn">👁 View</div>
+            </div>
+            <div class="quiz-card quiz-purple2"
+                onclick="filterByClass('grade2')"
+                style="cursor:pointer">
+                <div class="qc-emoji float">🚀</div>
+                <div class="qc-name">2nd Standard</div>
+                <div class="qc-sub" id="qc-grade2">
+                    0 students
+                </div>
+                <div class="qc-btn">👁 View</div>
+            </div>
+        </div>
+
+        <!-- Quiz Taken List -->
+        <div class="section-title" style="margin-top:32px">
+            📋 Quiz Taken List
+        </div>
+        <div class="table-wrap">
+            <div class="quiz-summary-bar">
+                <span>Total: <b>10</b></span>
+                <span style="color:#15803d">
+                    ✅ Completed: <b>5</b>
+                </span>
+                <span style="color:#b45309">
+                    ⏳ Pending: <b>5</b>
+                </span>
+                <span style="color:#6366f1">
+                    📝 Attempts:
+                    <b id="total-attempts">0</b>
+                </span>
+            </div>
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>Quiz Title</th>
+                        <th>Class</th>
+                        <th>Questions</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Attempts</th>
+                    </tr>
+                </thead>
+                <tbody id="quiz-taken-list"></tbody>
+            </table>
         </div>
     </div>
 
-    <!-- Attendance Section -->
-    <div id="attendance" class="section hidden">
+    <!-- ── STUDENTS ── -->
+    <div id="students" class="section">
         <div class="header">
-            <h1>✅ Attendance</h1>
-            <p>Mark today's attendance.</p>
-        </div>
-        <div class="attendance-box">
-            <select id="attendanceClass" onchange="loadAttendance()">
-                <option value="">Select Class</option>
-                <option value="prekg">Pre-KG</option>
-                <option value="lkg">LKG</option>
-                <option value="ukg">UKG</option>
-                <option value="grade1">1st Standard</option>
-                <option value="grade2">2nd Standard</option>
-            </select>
-            <div id="attendance-list" class="attendance-list">
-                <p>Select a class to mark attendance.</p>
+            <div>
+                <h1>👨‍🎓 Students</h1>
+                <p id="student-count-label">
+                    0 students enrolled
+                </p>
             </div>
+            <div class="header-actions">
+                <select id="classFilter"
+                    onchange="filterStudents()">
+                    <option value="all">All Classes</option>
+                    <option value="prekg">🌸 Pre-KG</option>
+                    <option value="lkg">🌱 LKG</option>
+                    <option value="ukg">🌻 UKG</option>
+                    <option value="grade1">⭐ 1st Standard</option>
+                    <option value="grade2">🚀 2nd Standard</option>
+                </select>
+                <button class="btn-orange"
+                    onclick="toggleBulkMode()">
+                    🗂 Bulk Remove
+                </button>
+                <button class="btn-purple"
+                    onclick="openAddModal()">
+                    ➕ Add Student
+                </button>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-wrap"
+            style="margin-bottom:16px;max-width:520px">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="student-search"
+                class="search-input"
+                placeholder="Search by name, ID, class or parent…"
+                oninput="searchStudents(this.value)">
+            <button class="search-clear"
+                id="student-search-clear"
+                onclick="clearStudentSearch()"
+                style="display:none">✕</button>
+        </div>
+
+        <div id="no-results" style="display:none"
+            class="no-results">
+            <div style="font-size:48px;margin-bottom:12px">
+                🔍
+            </div>
+            <div style="font-size:18px;font-weight:800;
+                color:#64748b">
+                No students found
+            </div>
+            <div style="color:#94a3b8;margin-top:4px">
+                Try a different name or class
+            </div>
+            <button class="btn-purple"
+                style="margin-top:16px"
+                onclick="clearStudentSearch()">
+                Clear Search
+            </button>
+        </div>
+
+        <div class="table-wrap" id="student-table-wrap">
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th id="bulk-check-th"
+                            style="display:none">
+                            <input type="checkbox"
+                                id="select-all"
+                                onchange="toggleSelectAll(
+                                this.checked)">
+                        </th>
+                        <th>Child ID</th>
+                        <th>Name</th>
+                        <th>Class</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Parent</th>
+                        <th>Phone</th>
+                        <th>Quiz Summary</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-list"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ── ADMISSION ── -->
+    <div id="admission" class="section">
+        <div class="header">
+            <div>
+                <h1>📋 Student Admission</h1>
+                <p>Register a new student</p>
+            </div>
+        </div>
+        <div class="admission-grid">
+
+            <!-- Form -->
+            <div class="form-card">
+                <div class="form-title">
+                    🎒 New Admission Form
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Child ID *</label>
+                        <input type="text"
+                            id="adm-child-id"
+                            placeholder="e.g. CHILD-001">
+                        <span class="field-hint">
+                            Unique ID for child
+                        </span>
+                    </div>
+                    <div class="form-group">
+                        <label>Staff ID *</label>
+                        <input type="text"
+                            id="adm-staff-id"
+                            placeholder="e.g. STAFF-001">
+                        <span class="field-hint">
+                            Your staff ID
+                        </span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Child's Full Name *</label>
+                        <input type="text"
+                            id="adm-name"
+                            placeholder="e.g. Aanya Sharma">
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="adm-dob">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Age *</label>
+                        <input type="number"
+                            id="adm-age"
+                            placeholder="2-10"
+                            min="2" max="10">
+                        <span class="field-hint">
+                            Must be 2–10 years
+                        </span>
+                    </div>
+                    <div class="form-group">
+                        <label>Class *</label>
+                        <select id="adm-class">
+                            <option value="">
+                                Select Class
+                            </option>
+                            <option value="prekg">
+                                🌸 Pre-KG
+                            </option>
+                            <option value="lkg">
+                                🌱 LKG
+                            </option>
+                            <option value="ukg">
+                                🌻 UKG
+                            </option>
+                            <option value="grade1">
+                                ⭐ 1st Standard
+                            </option>
+                            <option value="grade2">
+                                🚀 2nd Standard
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender *</label>
+                    <div class="gender-btns">
+                        <button type="button"
+                            class="gender-btn active"
+                            id="gender-male"
+                            onclick="selectGender('Male')">
+                            👦 Male
+                        </button>
+                        <button type="button"
+                            class="gender-btn"
+                            id="gender-female"
+                            onclick="selectGender('Female')">
+                            👧 Female
+                        </button>
+                        <button type="button"
+                            class="gender-btn"
+                            id="gender-other"
+                            onclick="selectGender('Other')">
+                            🧒 Other
+                        </button>
+                    </div>
+                    <input type="hidden"
+                        id="adm-gender" value="Male">
+                </div>
+
+                <div class="form-section-title">
+                    👨‍👩‍👧 Parent / Guardian Details
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Parent Name *</label>
+                        <input type="text"
+                            id="adm-parent"
+                            placeholder="e.g. Sunita Sharma">
+                    </div>
+                    <div class="form-group">
+                        <label>Relationship *</label>
+                        <select id="adm-relation">
+                            <option value="Mother">
+                                👩 Mother
+                            </option>
+                            <option value="Father">
+                                👨 Father
+                            </option>
+                            <option value="Guardian">
+                                🧑 Guardian
+                            </option>
+                            <option value="Other">
+                                👤 Other
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="text"
+                        id="adm-phone"
+                        placeholder="10-digit mobile number"
+                        maxlength="10"
+                        oninput="validatePhone(this)">
+                    <span class="field-hint">
+                        Enter 10-digit number
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label>Admission Date *</label>
+                    <input type="date"
+                        id="adm-date"
+                        onchange="validateDate(this)">
+                    <span class="field-hint">
+                        Select today's date only
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text"
+                        id="adm-address"
+                        placeholder="Full address (optional)">
+                </div>
+
+                <div id="adm-error"
+                    class="error-box"
+                    style="display:none">
+                </div>
+
+                <button class="btn-purple full-btn"
+                    onclick="admitStudent()">
+                    🎉 Complete Admission
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div>
+                <div class="stats-card">
+                    <div class="stats-title">
+                        📊 Enrollment Stats
+                    </div>
+                    <div id="enrollment-stats"></div>
+                </div>
+                <div class="info-card">
+                    <div class="info-title">
+                        ℹ️ Admission Info
+                    </div>
+                    <div class="info-item">
+                        • Age group: 3–8 years
+                    </div>
+                    <div class="info-item">
+                        • Classes: Pre-KG to 2nd Standard
+                    </div>
+                    <div class="info-item">
+                        • Documents: Birth certificate required
+                    </div>
+                    <div class="info-item">
+                        • Contact school for fee structure
+                    </div>
+                    <div class="info-item">
+                        • Mon–Fri, 8 AM – 1 PM
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── QUIZZES ── -->
+    <div id="quizzes" class="section">
+        <div class="header">
+            <div>
+                <h1>📝 Quizzes</h1>
+                <p>Manage class quizzes and performance</p>
+            </div>
+            <select id="qz-filter"
+                onchange="filterQuizzes(this.value)">
+                <option value="all">All Classes</option>
+                <option value="prekg">🌸 Pre-KG</option>
+                <option value="lkg">🌱 LKG</option>
+                <option value="ukg">🌻 UKG</option>
+                <option value="grade1">⭐ 1st Standard</option>
+                <option value="grade2">🚀 2nd Standard</option>
+            </select>
+        </div>
+
+        <div class="quiz-links" style="margin-bottom:32px">
+            <a href="../quizzes/prekg.html"
+                class="quiz-card quiz-pink">
+                <div class="qc-emoji float">🌸</div>
+                <div class="qc-name">Pre-KG</div>
+                <div class="qc-btn">▶ Start Quiz</div>
+            </a>
+            <a href="../quizzes/lkg.html"
+                class="quiz-card quiz-green">
+                <div class="qc-emoji float">🌱</div>
+                <div class="qc-name">LKG</div>
+                <div class="qc-btn">▶ Start Quiz</div>
+            </a>
+            <a href="../quizzes/ukg.html"
+                class="quiz-card quiz-yellow">
+                <div class="qc-emoji float">🌻</div>
+                <div class="qc-name">UKG</div>
+                <div class="qc-btn">▶ Start Quiz</div>
+            </a>
+            <a href="../quizzes/1st.html"
+                class="quiz-card quiz-blue">
+                <div class="qc-emoji float">⭐</div>
+                <div class="qc-name">1st Std</div>
+                <div class="qc-btn">▶ Start Quiz</div>
+            </a>
+            <a href="../quizzes/2nd.html"
+                class="quiz-card quiz-purple2">
+                <div class="qc-emoji float">🚀</div>
+                <div class="qc-name">2nd Std</div>
+                <div class="qc-btn">▶ Start Quiz</div>
+            </a>
+        </div>
+
+        <div class="section-title">📋 Quiz List</div>
+        <div class="table-wrap">
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>Quiz Title</th>
+                        <th>Class</th>
+                        <th>Questions</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Attempted</th>
+                        <th>Avg Score</th>
+                    </tr>
+                </thead>
+                <tbody id="quiz-list-body"></tbody>
+            </table>
         </div>
     </div>
 
 </div>
+
+<!-- ── ADD STUDENT MODAL ── -->
+<div id="add-modal" class="modal-overlay"
+    style="display:none">
+    <div class="modal-box">
+        <div class="modal-title">➕ Add New Student</div>
+        <div class="modal-sub">
+            Fill in the student's details below
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Child's Name *</label>
+                <input type="text" id="add-name"
+                    placeholder="e.g. Aanya">
+            </div>
+            <div class="form-group">
+                <label>Age *</label>
+                <input type="number" id="add-age"
+                    placeholder="3–10" min="2" max="10">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Class *</label>
+                <select id="add-class">
+                    <option value="prekg">Pre-KG</option>
+                    <option value="lkg">LKG</option>
+                    <option value="ukg">UKG</option>
+                    <option value="grade1">1st Standard</option>
+                    <option value="grade2">2nd Standard</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Gender *</label>
+                <select id="add-gender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Parent / Guardian *</label>
+            <input type="text" id="add-parent"
+                placeholder="e.g. Sunita Sharma">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Phone *</label>
+                <input type="text" id="add-phone"
+                    placeholder="10-digit" maxlength="10">
+            </div>
+            <div class="form-group">
+                <label>Admission Date</label>
+                <input type="date" id="add-date">
+            </div>
+        </div>
+        <div class="modal-btns">
+            <button class="btn-gray"
+                onclick="closeAddModal()">
+                Cancel
+            </button>
+            <button class="btn-purple"
+                onclick="addStudent()">
+                ✅ Add Student
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ── REPORT MODAL ── -->
+<div id="report-modal" class="modal-overlay"
+    style="display:none">
+    <div class="modal-box" style="width:620px">
+        <div id="report-content"></div>
+        <button class="btn-purple full-btn"
+            style="margin-top:16px"
+            onclick="closeReportModal()">
+            Close Report
+        </button>
+    </div>
+</div>
+
+<!-- ── REMOVE MODAL ── -->
+<div id="remove-modal" class="modal-overlay"
+    style="display:none">
+    <div class="modal-box"
+        style="max-width:360px;text-align:center">
+        <div style="font-size:52px;margin-bottom:10px">
+            ⚠️
+        </div>
+        <div class="modal-title">Remove Student?</div>
+        <div class="modal-sub">
+            This is permanent and cannot be undone.
+        </div>
+        <div class="modal-btns" style="margin-top:20px">
+            <button class="btn-gray"
+                onclick="closeRemoveModal()">
+                Cancel
+            </button>
+            <button class="btn-red"
+                onclick="confirmRemove()">
+                🗑 Remove
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast" style="display:none"></div>
 
 <script src="staff.js"></script>
 </body>
